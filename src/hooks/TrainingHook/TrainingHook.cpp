@@ -32,6 +32,8 @@ void TrainingHook::IncrementSkill(RE::PlayerCharacter* player, RE::ActorValue sk
 
         int size = ingredients.size();
 
+        if(size == 0) return _IncrementSkill(player, skill, unk);
+
         int itemroll = 2;
         int effroll = 1;
         try {
@@ -45,6 +47,7 @@ void TrainingHook::IncrementSkill(RE::PlayerCharacter* player, RE::ActorValue sk
 
         for (int i = 0; i < itemroll; i++) {
             int idx = rand() % size;
+
             auto&& ing = ingredients[idx];
 
             for (int j = 0; j < effroll; j++) {
